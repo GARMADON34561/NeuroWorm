@@ -28,3 +28,51 @@ Neuron
 Motor C
 
 Successfully demonstrated.
+
+
+
+
+NeuroWorm v0.4
+
+Verified:
+- Neuron
+- Synapse
+- Two-neuron network
+
+Network output occurs only after
+multiple upstream firings.
+
+This behavior mirrors biological
+signal integration.
+
+
+
+
+
+NeuroWorm Phase 2
+
+Neurons represented as objects.
+
+Synapses represented as weighted connections.
+
+Connectome stored as data rather than code.
+
+Signal propagation demonstrated through:
+
+AWA -> AIB -> AVA
+
+resulting in motor output.
+
+
+
+
+NeuroWorm v1
+
+Capabilities:
+
+1. Exploration
+2. Curiosity / Investigation
+3. Threat Avoidance
+4. Escape Reflex
+5. Short-Term Memory
+6. Escalating Response to Repeated Threats

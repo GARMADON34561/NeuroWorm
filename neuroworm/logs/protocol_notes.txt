@@ -26,3 +26,132 @@ Port 1:
 
 Port 2:
 050082020a
+
+
+
+
+MAJOR BREAKTHROUGH
+
+Date:
+Session 5
+
+Motor Control Successful
+
+Port:
+0x02
+
+Command:
+
+08 00 81 02 11 01 64 00
+
+Response:
+
+05 00 82 02 0A
+
+Result:
+
+External Motor C spins.
+
+
+Sensor D observations
+
+Values observed:
+
+0
+3
+5
+7
+9
+255
+
+Environment affects values.
+
+255 likely represents invalid/no reading.
+
+Values 3-9 likely represent detected states
+(distance/color/reflection mode not yet known).
+
+
+
+
+
+
+
+
+
+
+
+
+=================================================
+
+NEUROWORM V0.1
+
+Sensor → Motor Reflex Successful
+
+Sensor D Enable:
+
+TX:
+0A004103000100000001
+
+RX:
+0A004703000100000001
+
+Observed sensor values:
+
+255
+0
+3
+5
+7
+9
+
+Experimental observations:
+
+255:
+Likely "nothing detected"
+
+0/3/5/7/9:
+Object/light dependent values
+
+Reflex test:
+
+Sensor change
+↓
+Motor C spins
+
+SUCCESS
+
+
+
+EXPLORE
+→ move_forward()
+
+INVESTIGATE
+→ turn_right()
+(or alternate turns)
+
+AVOID
+→ backward + turn
+
+ESCAPE
+→ backward + 180°
+
+
+
+
+
+NONE
+↓
+EXPLORE
+
+WEAK
+↓
+INVESTIGATE
+
+STRONG
+↓
+AVOID
+
+REPEATED STRONG
+↓
+ESCAPE

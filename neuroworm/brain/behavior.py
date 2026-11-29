@@ -1,5 +1,8 @@
 from brain.state import brain_state
 
+from brain.connectome_engine import ConnectomeEngine
+
+engine = ConnectomeEngine()
 
 def update_memory(stimulus):
 
@@ -24,13 +27,9 @@ def choose_behavior(
         right_state
     )
 
-    update_memory(
-        stimulus
-    )
+    update_memory(stimulus)
 
-    repetitions = (
-        brain_state["stimulus_count"]
-    )
+    repetitions = brain_state["stimulus_count"]
 
     print(
         f"MEMORY={repetitions}"
@@ -48,7 +47,7 @@ def choose_behavior(
     # repeated trap state
 
     if (
-        repetitions >= 3
+        repetitions >= 5
         and
         (
             left_state == "STRONG"
@@ -65,6 +64,16 @@ def choose_behavior(
         or
         right_state == "STRONG"
     ):
+
+        fired = engine.stimulate("ALML")
+
+        print(
+            f"FIRED={fired}"
+        )
+
+        if "AVAL" in fired:
+            return "AVOID"
+
         return "AVOID"
 
     # curiosity
@@ -75,11 +84,15 @@ def choose_behavior(
         right_state == "WEAK"
     ):
 
+        fired = engine.stimulate("AVM")
+
+        print(
+            f"FIRED={fired}"
+        )
+
         if repetitions >= 5:
 
-            print(
-                "HABITUATED"
-            )
+            print("HABITUATED")
 
             return "EXPLORE"
 

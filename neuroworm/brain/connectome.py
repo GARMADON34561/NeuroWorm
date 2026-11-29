@@ -3,35 +3,34 @@ from brain.neuron import Neuron
 
 neurons = {
 
-    # sensory neurons
+    # sensory
 
-    "PLML": Neuron(threshold=1),
-    "PLMR": Neuron(threshold=1),
+    "PLML": Neuron(threshold=2),
+    "PLMR": Neuron(threshold=2),
 
-    "ALML": Neuron(threshold=1),
-    "ALMR": Neuron(threshold=1),
+    "ALML": Neuron(threshold=2),
+    "ALMR": Neuron(threshold=2),
 
-    "AVM": Neuron(threshold=1),
+    "AVM": Neuron(threshold=2),
 
-    # intermediary neurons
+    # interneurons
 
-    "PVCL": Neuron(threshold=1),
-    "PVCR": Neuron(threshold=1),
+    "PVCL": Neuron(threshold=2),
+    "PVCR": Neuron(threshold=2),
 
-    # reverse command neurons
+    # command
 
-    "AVAL": Neuron(threshold=1),
-    "AVAR": Neuron(threshold=1),
+    "AVAL": Neuron(threshold=2),
+    "AVAR": Neuron(threshold=2),
 
-    # forward command neurons
+    "AVBL": Neuron(threshold=2),
+    "AVBR": Neuron(threshold=2),
 
-    "AVBL": Neuron(threshold=1),
-    "AVBR": Neuron(threshold=1),
+    # escape
 
-    # keep escape neuron for now
-
-    "RIM": Neuron(threshold=1)
+    "RIM": Neuron(threshold=2)
 }
+
 
 
 connections = [
@@ -43,9 +42,9 @@ connections = [
     },
 
     {
-        "from": "AVM",
-        "to": "PVCL",
-        "weight": 1
+        "from": "ALMR",
+        "to": "PVCR",
+        "weight": 2
     },
 
     {
@@ -55,15 +54,27 @@ connections = [
     },
 
     {
-        "from": "PVCL",
-        "to": "RIM",
+        "from": "PVCR",
+        "to": "AVAR",
         "weight": 2
     },
 
     {
         "from": "PLML",
         "to": "AVBL",
-        "weight": 1
+        "weight": 2
+    },
+
+    {
+        "from": "PLMR",
+        "to": "AVBR",
+        "weight": 2
+    },
+
+    {
+        "from": "AVM",
+        "to": "PVCL",
+        "weight": 2
     }
 ]
 

@@ -1,4 +1,4 @@
-from neuroworm.brain.connectome import (
+from brain.connectome import (
     neurons,
     connections
 )

@@ -34,6 +34,10 @@ Likely associated with port attachment events.
 
 Observed Ports
 
+
+
+
+
 Session 3
 
 KEEPALIVE
@@ -54,3 +58,39 @@ Attachment packet examples
 0f0004020126000000001000000010
 
 0f0004030125000000001000000010
+
+
+
+
+ 
+Session 4
+
+Likely Port Map
+
+0400 -> Internal Motor A
+0401 -> Internal Motor B
+0402 -> External Motor C
+0403 -> Distance/Color Sensor D
+
+Evidence:
+
+Removing external motor C:
+0500040200
+0f000402...
+
+Removing sensor D:
+0500040300
+0f000403...
+
+
+
+2026-10-31
+
+FIRST SUCCESSFUL MOTOR CONTROL
+
+Motor A ✅
+Motor B ✅
+Motor C ✅
+
+Command successfully executed from Python
+through BLE to LEGO Move Hub.

@@ -6,5 +6,5 @@ brain_state = {
 
     "stimulus_count": 0,
 
-    "last_turn": None
+    "last_turn": "RIGHT"
 }
