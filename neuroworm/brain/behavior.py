@@ -1,8 +1,11 @@
 from brain.state import brain_state
-
+from logs.logger import log_behavior
+from logs.neural_log import log_pathway
 from brain.connectome_engine import ConnectomeEngine
 
+
 engine = ConnectomeEngine()
+
 
 def update_memory(stimulus):
 
@@ -29,7 +32,9 @@ def choose_behavior(
 
     update_memory(stimulus)
 
-    repetitions = brain_state["stimulus_count"]
+    repetitions = (
+        brain_state["stimulus_count"]
+    )
 
     print(
         f"MEMORY={repetitions}"
@@ -42,9 +47,10 @@ def choose_behavior(
         and
         right_state == "STRONG"
     ):
+
         return "ESCAPE"
 
-    # repeated trap state
+    # repeated trap
 
     if (
         repetitions >= 5
@@ -55,15 +61,12 @@ def choose_behavior(
             right_state == "STRONG"
         )
     ):
+
         return "ESCAPE"
 
-    # danger
+    # left side danger
 
-    if (
-        left_state == "STRONG"
-        or
-        right_state == "STRONG"
-    ):
+    if left_state == "STRONG":
 
         fired = engine.stimulate("ALML")
 
@@ -72,6 +75,23 @@ def choose_behavior(
         )
 
         if "AVAL" in fired:
+
+            return "AVOID"
+
+        return "AVOID"
+
+    # right side danger
+
+    if right_state == "STRONG":
+
+        fired = engine.stimulate("ALMR")
+
+        print(
+            f"FIRED={fired}"
+        )
+
+        if "AVAR" in fired:
+
             return "AVOID"
 
         return "AVOID"
@@ -92,7 +112,9 @@ def choose_behavior(
 
         if repetitions >= 5:
 
-            print("HABITUATED")
+            print(
+                "HABITUATED"
+            )
 
             return "EXPLORE"
 

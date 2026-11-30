@@ -1,5 +1,6 @@
 import asyncio
 from bleak import BleakClient
+from brain.state import brain_state
 from brain.behavior import (
     choose_behavior
 )
@@ -330,7 +331,18 @@ async def execute(behavior):
     elif behavior == "AVOID":
 
         await move_backward()
-        await turn_right()
+
+        if brain_state["last_turn"] == "RIGHT":
+
+            await turn_left()
+
+            brain_state["last_turn"] = "LEFT"
+
+        else:
+
+            await turn_right()
+
+            brain_state["last_turn"] = "RIGHT"
 
     elif behavior == "INVESTIGATE":
 
